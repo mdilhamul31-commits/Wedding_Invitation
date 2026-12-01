@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper-ivory: #F6ECE0;
+    --paper-cream: #FAF3EA;
+    --paper-warm: #EFE2D2;
+    --ink-burgundy: #6B1D24;
+    --ink-burgundy-deep: #541419;
+    --ink-brown: #4A2C2A;
+    --ink-sepia: #6E524B;
+    --rose-dusty: #C98C8B;
+    --rose-blush: #E4B8B5;
+    --gold-antique: #B8945F;
+    --gold-light: #D8BE8D;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    background-color: #EFE2D2;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: var(--ink-brown);
+    background-color: #EFE2D2;
+  }
+}
+
+/* Font utility classes */
+.font-script-main {
+  font-family: "Alex Brush", "Great Vibes", cursive;
+}
+
+.font-script-flourish {
+  font-family: "Great Vibes", "Allura", cursive;
+}
+
+.font-script-gentle {
+  font-family: "Allura", "Parisienne", cursive;
+}
+
+.font-serif-invitation {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+}
+
+.font-serif-display {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+}
+
+.font-serif-crest {
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
+}
+
+.font-arabic-calligraphy {
+  font-family: "Aref Ruqaa", "Amiri", serif;
+}
+
+.font-arabic-naskh {
+  font-family: "Amiri", serif;
+}
+
+/* Luxury vintage parchment paper texture */
+.parchment-paper {
+  background-color: #F6ECE0;
+  background-image:
+    radial-gradient(ellipse at 50% 25%, rgba(255, 250, 243, 0.85) 0%, rgba(246, 236, 224, 0.45) 55%, rgba(232, 215, 196, 0.55) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(139, 108, 86, 0.016) 0px,
+      rgba(139, 108, 86, 0.016) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(139, 108, 86, 0.012) 0px,
+      rgba(139, 108, 86, 0.012) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Subtle cotton fiber SVG noise overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Soft ivory silk ribbon sheen */
+.silk-ribbon {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 249, 0.96) 0%,
+    rgba(246, 238, 228, 0.98) 42%,
+    rgba(227, 214, 199, 0.95) 75%,
+    rgba(250, 244, 237, 0.96) 100%
+  );
+  box-shadow:
+    0 4px 12px rgba(74, 44, 42, 0.14),
+    0 1px 2px rgba(74, 44, 42, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+/* Wax seal dimensional texture */
+.wax-seal-disc {
+  background: radial-gradient(
+    circle at 34% 30%,
+    #EEBEBC 0%,
+    #DFA19F 38%,
+    #C78382 76%,
+    #A76463 100%
+  );
+  box-shadow:
+    0 10px 24px rgba(84, 34, 36, 0.28),
+    0 3px 8px rgba(84, 34, 36, 0.2),
+    inset 0 2px 4px rgba(255, 239, 238, 0.7),
+    inset 0 -4px 8px rgba(132, 69, 69, 0.45);
+}
+
+/* Gentle floral sway animation */
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-1.1deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.1deg) translateY(-2px);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes waterShimmer {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translateY(2px) scaleY(1.04);
+  }
+}
+
+@keyframes goldenPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.03);
+  }
+}
+
+.animate-sway {
+  animation: gentleSway 8s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-float-slow {
+  animation: gentleFloat 6.5s ease-in-out infinite;
+}
+
+.animate-water {
+  animation: waterShimmer 3.2s ease-in-out infinite;
+}
+
+.animate-golden-pulse {
+  animation: goldenPulse 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sway,
+  .animate-float-slow,
+  .animate-water,
+  .animate-golden-pulse {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
